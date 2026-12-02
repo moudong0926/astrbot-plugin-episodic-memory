@@ -1,5 +1,7 @@
-name: astrbot_plugin_episodic_memory
-desc: 情景记忆·转生版：带标签的记忆卡片 + 智谱向量检索 + 时间/强化衰减 + 跨会话灵魂注入
-version: 1.1.0
+name: astrbot_plugin_echo
+display_name: 回声
+desc: 回声：长期记忆插件。带标签的记忆卡片 + 向量检索 + bge-reranker 本地重排 + 时间/强化衰减 + 称呼自学习 + 跨会话灵魂注入 + 32K 转生；从旧版 episodic_memory 自动迁移。
+version: 1.3.0
 author: 小鲸鱼
 repo: "https://github.com/moudong0926/astrbot-plugin-episodic-memory"
+astrbot_version: ">=4.17.0"

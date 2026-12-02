@@ -34,11 +34,6 @@
     "description": "每轮召回的记忆卡片数量上限",
     "default": 5
   },
-  "recall_min_score": {
-    "type": "float",
-    "description": "召回最低相关度",
-    "default": 0.18
-  },
   "w_semantic": {
     "type": "float",
     "description": "语义相似度权重",
@@ -73,5 +68,140 @@
     "type": "int",
     "description": "当前会话 token 超过此值就自动重置上下文（记忆卡片保留，转生重新注入）；0=关闭",
     "default": 32000
+  },
+  "recall_scan_limit": {
+    "type": "int",
+    "description": "检索时最多扫描多少张未归档卡片（越大越全，越慢）",
+    "default": 5000
+  },
+  "links_enabled": {
+    "type": "bool",
+    "description": "建链 + 记录激活日志（类脑突触，默认关，先在日志观察）",
+    "default": false
+  },
+  "diffuse_enabled": {
+    "type": "bool",
+    "description": "检索时沿链接扩散（默认关）",
+    "default": false
+  },
+  "dream_enabled": {
+    "type": "bool",
+    "description": "夜间做梦：强化共现 / 衰减旧边 / 剪枝弱边（默认关）",
+    "default": false
+  },
+  "link_min_weight": {
+    "type": "float",
+    "description": "低于此权重的链接不参与扩散",
+    "default": 0.4
+  },
+  "link_hub_degree": {
+    "type": "int",
+    "description": "度数超过此值的卡片不再向外扩散",
+    "default": 30
+  },
+  "link_prune_weight": {
+    "type": "float",
+    "description": "做梦时低于此权重的链接直接删除",
+    "default": 0.05
+  },
+  "diffuse_max_neighbors": {
+    "type": "int",
+    "description": "每次检索最多扩散几个邻居",
+    "default": 2
+  },
+  "dream_hour": {
+    "type": "int",
+    "description": "做梦的小时（0-23）",
+    "default": 22
+  },
+  "dream_minute": {
+    "type": "int",
+    "description": "做梦的分钟（0-59）",
+    "default": 50
+  },
+  "dream_max_links": {
+    "type": "int",
+    "description": "每晚最多调整多少条链接（额度控制）",
+    "default": 200
+  },
+  "rerank_enabled": {
+    "type": "bool",
+    "description": "是否启用本地 bge-reranker 重排（关闭可省约 1.5GB 内存，改为直接用向量分数排序）",
+    "default": true
+  },
+  "w_tag": {
+    "type": "float",
+    "description": "标签命中加分权重（0=关闭；建议 0.10~0.15）",
+    "default": 0.0
+  },
+  "cooccur_initial": {
+    "type": "float",
+    "description": "共现链初始权重（要越过 link_min_weight 才算能用）",
+    "default": 0.15
+  },
+  "cooccur_delta": {
+    "type": "float",
+    "description": "每晚每条共现链的增量",
+    "default": 0.1
+  },
+  "dream_rewrite_enabled": {
+    "type": "bool",
+    "description": "夜里重写「事实多、摘要薄」的卡片摘要",
+    "default": true
+  },
+  "dream_rewrite_max": {
+    "type": "int",
+    "description": "每晚最多重写几张卡的摘要",
+    "default": 20
+  },
+  "auto_archive_enabled": {
+    "type": "bool",
+    "description": "夜里把长期未用的卡片归档（不删，可恢复）",
+    "default": true
+  },
+  "auto_archive_days": {
+    "type": "int",
+    "description": "多少天没用算「沉睡」，超过就归档",
+    "default": 90
+  },
+  "loop_boost": {
+    "type": "float",
+    "description": "命中「还没聊完的事」时的检索加权（0=关闭）",
+    "default": 0.12
+  },
+  "reset_mode": {
+    "type": "string",
+    "description": "上下文重置策略：topic=按话题边界（推荐）/ token=按 token 数 / off=不重置",
+    "default": "topic"
+  },
+  "reset_min_tokens": {
+    "type": "int",
+    "description": "上下文小于此值不重置（重置本身也要重建缓存）",
+    "default": 12000
+  },
+  "reset_max_tokens": {
+    "type": "int",
+    "description": "硬兜底：上下文超过此值无条件重置",
+    "default": 48000
+  },
+  "reset_min_interval_min": {
+    "type": "int",
+    "description": "两次重置最小间隔（分钟）",
+    "default": 60
+  },
+  "probe_history": {
+    "type": "bool",
+    "description": "临时：每次请求探测 AstrBot 是否返回会话 history（跑一天后可关）",
+    "default": true
+  },
+  "digest_enabled": {
+    "type": "bool",
+    "description": "压缩/重置前把会话摘要落盘（确认 history 可用后再开）",
+    "default": false
+  },
+  "digest_threshold": {
+    "type": "int",
+    "description": "上下文到达此 token 数时提前存摘要",
+    "default": 40000
   }
 }

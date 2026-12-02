@@ -1,4 +1,4 @@
-# 情景记忆插件依赖
-# 完整版需要本地重排模型
+# 情景记忆插件依赖（满血版）
+# 满血版使用本地 bge-reranker 重排，需要 transformers + torch
 sentence-transformers>=2.2.0
 torch>=2.0.0
